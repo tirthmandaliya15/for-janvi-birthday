@@ -15,7 +15,7 @@ function burst() {
   const symbols = ['💗', '✨', '🌸', '💕', '⭐']
   for (let i = 0; i < 24; i++) {
     const el = document.createElement('span')
-    el.className = 'float-burst'a
+    el.className = 'float-burst'
     el.textContent = symbols[Math.floor(Math.random() * symbols.length)]
     el.style.left = `${Math.random() * 100}vw`
     el.style.animationDuration = `${2.5 + Math.random() * 2.5}s`
