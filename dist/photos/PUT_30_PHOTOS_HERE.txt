@@ -1,0 +1,1 @@
+Add photo-01.jpg through photo-30.jpg in this folder. Replace the sample captions in src/config.js.
