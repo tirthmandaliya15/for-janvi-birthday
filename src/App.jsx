@@ -3,17 +3,19 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Gift, Heart, Music2, Volume2, VolumeX, Sparkles, Camera, Mail, Star, LockKeyhole, X, Cake, ArrowDown, PartyPopper } from 'lucide-react'
 import { recipientName, senderName, welcomeLine, letterParagraphs, memories, hiddenMessages } from './config'
 
+
 const photos = memories.map((caption, i) => ({
   id: i + 1,
-  src: `/photos/photo-${String(i + 1).padStart(2, '0')}.jpg`,
+  src: `${import.meta.env.BASE_URL}photos/photo-${String(i + 1).padStart(2, '0')}.jpg`,
   caption
 }))
+
 
 function burst() {
   const symbols = ['💗', '✨', '🌸', '💕', '⭐']
   for (let i = 0; i < 24; i++) {
     const el = document.createElement('span')
-    el.className = 'float-burst'
+    el.className = 'float-burst'a
     el.textContent = symbols[Math.floor(Math.random() * symbols.length)]
     el.style.left = `${Math.random() * 100}vw`
     el.style.animationDuration = `${2.5 + Math.random() * 2.5}s`
@@ -61,7 +63,11 @@ export default function App() {
   const blowCandles = () => { setCandles(false); burst() }
 
   return <div className="app-shell">
-    <audio ref={audioRef} src="/music/our-song.mp3" loop />
+    <audio
+  ref={audioRef}
+  src={`${import.meta.env.BASE_URL}music/birthday.mp3`}
+  loop
+/>
     <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
     <header className="topbar">
       <a className="brand" href="#top"><Heart size={17} fill="currentColor"/> for {recipientName}</a>
